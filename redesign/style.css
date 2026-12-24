@@ -96,7 +96,7 @@ footer{padding-block:4vw}footer strong{display:block;font-size:22vw;text-align:c
 .sunlight{padding-right:var(--pad);padding-block:clamp(32px,4vw,72px)}
 .sun-copy{padding-block:1vw}
 .sunlight figure{margin:0;width:100%;max-width:640px;justify-self:center}
-.sunlight img{display:block;width:100%;height:auto}
+.sunlight img{display:block;width:100%;height:auto;border-radius:clamp(20px,2.6vw,40px)}
 .family .picture{min-height:57vw}
 .family .picture img{object-position:50% 75%}
 .inner .family h2{font-size:5.6vw}
