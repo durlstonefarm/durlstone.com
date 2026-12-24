@@ -130,3 +130,17 @@ footer{padding-block:4vw}footer strong{display:block;font-size:22vw;text-align:c
  .photos .tango-slide{padding:5svh 0 32svh;object-fit:cover;object-position:50% 52%}
  .hero nav{color:var(--cream)}
 }
+.location{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4vw;padding:clamp(44px,5vw,100px) var(--pad);background:#e9eddf;color:#101127}
+.location h2{font-size:7vw}
+.location p{margin-top:1.3em;max-width:22em}
+.location .coordinates{display:block;font-variant-numeric:tabular-nums;margin:14px 0 32px;font-size:clamp(14px,1.1vw,20px);color:#455747}
+.location .pill{display:inline-flex;align-items:center;gap:16px;background:#101127;color:var(--cream)}
+.location .pill span{font-size:1.3em;color:var(--lime)}
+.location .pill:hover{background:#204533}
+.location .pill:focus-visible{outline-color:#101127}
+.location svg{width:100%;max-width:740px;justify-self:center}
+@media(max-width:720px){
+ .location{grid-template-columns:1fr;gap:32px}
+ .location h2{font-size:14vw}
+ .location svg{max-width:460px}
+}
