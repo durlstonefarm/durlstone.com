@@ -5,15 +5,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/bloom.jpg">
-<link href="style.css?v=sunset" rel="stylesheet"></head><body>
+<link href="style.css?v=orchard" rel="stylesheet"></head><body>
 <main>
 <section id="top" class="hero" aria-label="Durlstone Estate">
-<div class="photos"><img class="on" src="assets/bloom.jpg" alt="Fresh blueberries"></div>
+<div class="photos"><img class="on" src="assets/bloom.jpg" alt="Fresh blueberries"><img class="tango-slide" src="assets/tango.jpg" alt="Tango mandarins on the tree" aria-hidden="true"></div>
 <header><a class="brand" href="/"><span>Durlstone</span> <small>Estate</small></a>
 <button class="menu" aria-controls="nav" aria-expanded="false">Menu</button>
 <nav id="nav"><a href="/produce">Produce</a><a href="/land">How we farm</a><a href="/story">Our story</a></nav></header>
 <div class="opening"><h1>Grown in<br>Zimbabwe<span>.</span></h1>
-<a class="scroll" href="#produce"><b></b>Explore our fruit</a></div>
+<div class="base"><a class="scroll" href="#produce"><b></b>Explore our fruit</a>
+<div class="slides" role="group" aria-label="Fruit photographs" hidden>
+<button aria-label="Show blueberries" aria-pressed="true"></button>
+<button aria-label="Show Tango mandarins" aria-pressed="false"></button>
+<button class="playback" aria-label="Pause slideshow"></button>
+</div></div></div>
 </section>
 <section id="produce" class="harvest"><div class="harvest-title"><h2>What we grow</h2></div>
 <div class="pair"><a href="/blueberries"><div class="crop"><img src="assets/sekoya-pop.jpg" alt="Sekoya Pop® blueberries on the bush"></div><h3>Sekoya Pop<sup>®</sup> blueberries<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></h3></a>
@@ -31,7 +36,7 @@
 <p>At Durlstone Estate, the whole farm runs on solar energy.</p>
 <a class="more" href="/land">See how we farm</a>
 </div>
-<figure><img src="assets/durlstone-sunset.jpg" width="1152" height="1536" alt="Six people and a dog standing among Durlstone’s blueberry rows at sunset" loading="lazy"></figure>
+<figure><img src="assets/solar.jpg" width="640" height="400" alt="Rows of solar panels at Durlstone Estate with hills in the distance" loading="lazy"></figure>
 </section>
 <section class="journey" id="field-to-fruit" aria-labelledby="journey-title">
 <h2 id="journey-title">From field to fruit</h2>
@@ -89,4 +94,4 @@
 </section>
 </main>
 <footer><div><a href="/">Home</a><a href="/story">Our story</a><a href="/produce">Produce</a><a href="/land">How we farm</a><a href="https://foundation.durlstone.com/" target="_blank" rel="noopener">Durlstone Foundation</a><a href="#top">Back to top</a></div><div><span>© 2026 Durlstone Estate</span><a href="/credits">Photo credits</a></div></footer>
-<script src="script.js"></script></body></html>
+<script src="script.js?v=orchard"></script></body></html>
