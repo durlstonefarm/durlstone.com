@@ -1,6 +1,16 @@
 import fs from 'node:fs'
 const credits=[["https://www.pexels.com/photo/closeup-photography-blueberry-fruits-1395958/","Lisa Fotios","Blueberry close-up"],["https://plantsexpress.com/products/tango-mandarin-tree","Plants Express","Tango mandarins on the tree"],["https://www.pexels.com/photo/aerial-shot-of-a-wide-cropland-6915598/","Tom Fisk","Aerial view of farmland"],["https://fallcreekcatalogs.com/wp-content/uploads/2025/07/FCM.jpg","Fall Creek","Sekoya Pop® on the bush"],["https://www.pexels.com/photo/gardener-planting-seedling-in-soil-and-holding-sprout-in-hand-7208485/","bacho nadiradze","Planting a seedling"],["https://www.pexels.com/photo/golden-wheat-closeup-at-sunset-31106101/","Creativecrew ™","Wheat at sunset"]]
 fs.mkdirSync('public/assets',{recursive:true})
+// Keep the estate portrait on the website and out of the public source repository.
+const portrait = 'durlstone-sunset.jpg'
+const portraitPath = 'public/assets/' + portrait
+if (fs.existsSync(portrait)) {
+ fs.copyFileSync(portrait, portraitPath)
+} else {
+ const photo = await fetch('https://www.durlstone.com/assets/' + portrait, {signal: AbortSignal.timeout(18000)})
+ if (!photo.ok || !photo.headers.get('content-type')?.startsWith('image/jpeg')) throw Error('Estate portrait unavailable')
+ fs.writeFileSync(portraitPath, Buffer.from(await photo.arrayBuffer()))
+}
 const names=['bloom','mandarins','estate','blueberries','soil','wheat']
 const varieties={
  mandarins:'https://plantsexpress.com/cdn/shop/products/Tango-Mandarin-Tree-2.jpg?v=1684528467&width=1946',
@@ -45,7 +55,7 @@ panel('blueberries','Sekoya Pop<sup>®</sup><br>blueberries','We grow blueberrie
 panel('mandarins','Tango<br>mandarins','Our 53 hectares of citrus are planted with Tango, a seedless, easy-to-peel mandarin. In Zimbabwe, we call them naartjies.','mandarins','Inside the orchard','orange')+calendar)
 page('blueberries','Sekoya Pop® blueberries',lead('Blueberries','Sekoya Pop<sup>®</sup>')+panel('blueberries','A crisp bite','Sekoya Pop® is an early-season blueberry with large, firm berries. We started with a five-hectare trial. Today, Sekoya Pop® accounts for most of our 58 hectares of blueberries, alongside a smaller planting of Maldiva.','produce','All produce'))
 page('mandarins','Tango mandarins',lead('Mandarins','Tango')+panel('mandarins','In the orchard','Our Tango mandarins are seedless and easy to peel. We planted the main orchard in October 2021 after an initial trial. Today, Tango trees cover 53 hectares at Durlstone.','produce','All produce','orange'))
-page('land','Our land',lead('Our land','Below the<br>surface.')+panel('soil','Living soil','We make liquid microbial treatments on the farm and apply them directly to the soil. Since we started, we’ve seen healthier plants and reduced our fertiliser use by about 30%.','story','Our history','green')+
+page('land','Our land',lead('How we farm','Our land.')+`<section class="story"><h2>Solar power</h2><p>Our entire farm runs on solar energy.</p></section>`+panel('soil','Living soil','We make liquid microbial treatments on the farm and apply them directly to the soil. Since we started, we’ve seen healthier plants and reduced our fertiliser use by about 30%.','story','Our history','green')+
 panel('estate','Cold nights','A few degrees can make a difference in a blueberry block. We map cold spots across the farm and track temperatures through the night to decide where to use frost heaters before sunrise.','produce','Explore our crops'))
-page('credits','Photo credits',lead('Photography','Photo credits.')+`<section class="credits"><p>The Sekoya Pop® and Tango photographs come from the variety catalogues of Fall Creek and Plants Express. These images illustrate the crops we grow.  The other photographs are used under the <a href="https://www.pexels.com/license/">Pexels licence</a>.</p>`+credits.map(([url,author,title],i)=>`<a class="credit" href="${url}" target="_blank" rel="noopener"><img src="assets/${filename(names[i])}" alt=""><span>${title}<small>${author}</small></span><u>View original</u></a>`).join('')+'</section>')
+page('credits','Photo credits',lead('Photography','Photo credits.')+`<section class="credits"><p>The sunset photograph in the blueberry rows is courtesy of Durlstone Estate. The Sekoya Pop® and Tango photographs come from the variety catalogues of Fall Creek and Plants Express. These images illustrate the crops we grow. The remaining photographs are used under the <a href="https://www.pexels.com/license/">Pexels licence</a>.</p>`+credits.map(([url,author,title],i)=>`<a class="credit" href="${url}" target="_blank" rel="noopener"><img src="assets/${filename(names[i])}" alt=""><span>${title}<small>${author}</small></span><u>View original</u></a>`).join('')+'</section>')
 fs.writeFileSync('public/index.html',home)

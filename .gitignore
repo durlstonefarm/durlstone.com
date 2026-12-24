@@ -5,3 +5,5 @@ public/
 node_modules/
 .env*
 .DS_Store
+
+/redesign/durlstone-sunset.jpg
