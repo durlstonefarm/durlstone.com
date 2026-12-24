@@ -1,0 +1,7 @@
+.openai/
+dist/
+public/
+.vercel/
+node_modules/
+.env*
+.DS_Store
