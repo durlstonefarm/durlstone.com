@@ -3,17 +3,34 @@
 <title>Durlstone Estate | Grown in Zimbabwe</title>
 <meta name="description" content="Durlstone Estate grows Sekoya Pop® blueberries and Tango mandarins in Zimbabwe.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Anton&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+try {
+ const choice=new URLSearchParams(location.search).get('look')
+ if (choice==='classic'||choice==='fresh') localStorage.setItem('durlstone-look',choice)
+ if ((choice||localStorage.getItem('durlstone-look'))==='classic') document.documentElement.classList.add('classic')
+} catch {}
+</script>
 <link rel="preload" as="image" href="assets/bloom.jpg">
-<link href="style.css?v=markets" rel="stylesheet"></head><body>
+<link href="style.css?v=looks1" rel="stylesheet"></head><body>
 <main>
 <section id="top" class="hero" aria-label="Durlstone Estate">
 <div class="photos"><img class="on" src="assets/bloom.jpg" alt="Fresh blueberries"><img class="tango-slide" src="assets/tango-hero.jpg" alt="Whole Tango mandarins and a peeled mandarin on white" aria-hidden="true"></div>
 <header><a class="brand" href="/"><span>Durlstone</span> <small>Estate</small></a>
 <button class="menu" aria-controls="nav" aria-expanded="false">Menu</button>
-<nav id="nav"><a href="/produce">Produce</a><a href="/land">How we farm</a><a href="/story">Our story</a></nav></header>
-<div class="opening"><h1>Grown in<br>Zimbabwe<span>.</span></h1>
+<nav id="nav"><a href="/produce">Produce</a><a href="/land">How we farm</a><a href="/story">Our story</a></nav>
+<div class="looks" role="group" aria-label="Website look">
+<button data-look="fresh" aria-pressed="true">Fresh</button>
+<button data-look="classic" aria-pressed="false">Classic</button>
+</div></header>
+<div class="opening"><div class="heritage classic-only">Established 1979</div>
+<h1>Grown in<br><em>Zimbabwe</em><span>.</span></h1>
+<p class="classic-only">We grow Sekoya Pop® blueberries and seedless Tango mandarins in Mashonaland East.</p>
 <div class="base"><a class="scroll" href="#produce"><b></b>Explore our fruit</a>
+<div class="orchard classic-only">
+<div class="arch"><img alt="Sekoya Pop blueberries on the bush" data-src="assets/sekoya-pop.jpg"><img aria-hidden="true" alt="Tango mandarins on the tree" data-src="assets/tango.jpg"></div>
+<div class="plate"><span>01</span><i></i><span class="caption">Sekoya Pop® blueberries</span></div>
+</div>
 <div class="slides" role="group" aria-label="Fruit photographs" hidden>
 <button aria-label="Show blueberries" aria-pressed="true"></button>
 <button aria-label="Show Tango mandarins" aria-pressed="false"></button>
@@ -122,4 +139,4 @@
 </section>
 </main>
 <footer><div><a href="/">Home</a><a href="/story">Our story</a><a href="/produce">Produce</a><a href="/land">How we farm</a><a href="/#location">Where we are</a><a href="/#supply">Where we supply</a><a href="https://foundation.durlstone.com/" target="_blank" rel="noopener">Durlstone Foundation</a><a href="#top">Back to top</a></div><div><span>© 2026 Durlstone Estate</span><a href="/credits">Photo credits</a></div></footer>
-<script src="script.js?v=orchard"></script></body></html>
+<script src="script.js?v=looks1"></script></body></html>

@@ -20,6 +20,9 @@ if (slides) {
   }
   function show(index) {
     current = index
+    orchard.querySelector(".plate span").textContent = index ? "02" : "01"
+    orchard.querySelector(".caption").textContent = index ? "Tango mandarins" : "Sekoya Pop® blueberries"
+    orchard.querySelectorAll("img").forEach((img,i) => img.setAttribute("aria-hidden", i !== index))
     fruit[1].classList.toggle('on', index === 1)
     fruit.forEach((image,i) => image.setAttribute('aria-hidden', i !== index))
     ;[berries,tango].forEach((button,i) => button.setAttribute('aria-pressed', i === index))
@@ -32,3 +35,31 @@ if (slides) {
   document.addEventListener('visibilitychange', schedule)
   fruit[1].decode().then(() => { slides.hidden = false; schedule() }).catch(() => {})
 }
+
+const root = document.documentElement
+const choices = document.querySelectorAll('.looks button')
+const orchard = document.querySelector('.orchard')
+function applyLook(look) {
+  root.classList.toggle('classic', look === 'classic')
+  choices.forEach(b => b.setAttribute('aria-pressed', b.dataset.look === look))
+  if (orchard && look === 'classic') {
+    orchard.querySelectorAll('[data-src]').forEach(img => {
+      img.src = img.dataset.src
+      delete img.dataset.src
+    })
+  }
+}
+applyLook(root.classList.contains('classic') ? 'classic' : 'fresh')
+choices.forEach(button => button.onclick = () => {
+  const look = button.dataset.look
+  const startAtTop = window.scrollY === 0
+  applyLook(look)
+  toggle(false)
+  if (startAtTop) window.scrollTo({top:0,behavior:"instant"})
+  try {
+    localStorage.setItem('durlstone-look',look)
+    const url = new URL(location.href)
+    url.searchParams.delete('look')
+    history.replaceState(null,'',url)
+  } catch {}
+})
