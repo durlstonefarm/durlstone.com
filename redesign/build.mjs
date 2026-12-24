@@ -26,7 +26,7 @@ await Promise.all(credits.map(async ([url],i)=>{
  fs.writeFileSync('public/assets/'+filename(names[i]),bytes)
  console.log(id,bytes.length)
 }))
-for(const f of ['style.css','script.js'])fs.copyFileSync(f,'public/'+f)
+for(const f of ['style.css','script.js','markets.svg'])fs.copyFileSync(f,'public/'+f)
 let home=fs.readFileSync('index.html','utf8')
 const header=home.match(/<header>[\s\S]*?<\/header>/)[0]
 const footer=home.slice(home.indexOf('<footer>'))

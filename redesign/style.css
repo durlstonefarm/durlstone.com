@@ -144,3 +144,24 @@ footer{padding-block:4vw}footer strong{display:block;font-size:22vw;text-align:c
  .location h2{font-size:14vw}
  .location svg{max-width:460px}
 }
+.markets{text-align:center;padding:clamp(48px,6vw,110px) var(--pad) 3vw}
+.markets h2{font-size:7vw}
+.markets p{margin:1.2em auto 0;max-width:34em}
+.markets figure{position:relative;max-width:1600px;margin:clamp(32px,4vw,68px) auto 0}
+.markets img{display:block;width:100%;height:auto}
+.markets span{position:absolute;transform:translate(-50%,-50%);font-size:clamp(12px,1.65vw,28px);font-weight:800;line-height:1;letter-spacing:-.02em;padding:.35em .65em;border-radius:2em;background:var(--lime);color:#101127;box-shadow:0 0 0 2px #101127}
+.markets .canada{left:13.83%;top:9.09%}
+.markets .us{left:12.08%;top:51.27%;background:#ff893d}
+.markets .uk{left:41.67%;top:12.55%;background:#ff893d}
+.markets .eu{left:64.42%;top:11.09%}
+.markets .zim{left:67%;top:91%;background:var(--cream);transform:translate(-15%,-50%)}
+main:has(.markets)+footer{border-top:1px solid #ffffff40}
+@media(max-width:720px){
+ .markets h2{font-size:12vw}
+ .markets figure{margin-inline:-3vw}
+ .markets span{padding:.3em .5em;box-shadow:0 0 0 1px #101127}
+ .markets{padding-bottom:36px}
+}
+@media(min-width:721px) and (max-width:1100px){
+ footer div:first-child{display:grid;grid-template-columns:repeat(4,auto)}
+}
