@@ -1,39 +1,28 @@
-<!doctype html><html lang="en"><head>
+<!doctype html><html lang="en" class="classic"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Durlstone Estate | Grown in Zimbabwe</title>
 <meta name="description" content="Durlstone Estate grows Sekoya Pop® blueberries and Tango mandarins in Zimbabwe.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Anton&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script>
-try {
- const choice=new URLSearchParams(location.search).get('look')
- if (choice==='classic'||choice==='fresh') localStorage.setItem('durlstone-look',choice)
- if ((choice||localStorage.getItem('durlstone-look'))==='classic') document.documentElement.classList.add('classic')
-} catch {}
-</script>
-<link rel="preload" as="image" href="assets/bloom.jpg">
-<link href="style.css?v=fields" rel="stylesheet"><link rel="stylesheet" href="/estate.css?v=fields"></head><body>
+<link rel="preload" as="image" href="assets/orchard.webp">
+<link href="style.css?v=classic1" rel="stylesheet"><link rel="stylesheet" href="/estate.css?v=classic1"></head><body>
 <main>
 <section id="top" class="hero" aria-label="Durlstone Estate">
-<div class="photos"><img class="on" src="assets/bloom.jpg" alt="Fresh blueberries"><img class="tango-slide" src="assets/tango-hero.jpg" alt="Whole Tango mandarins and a peeled mandarin on white" aria-hidden="true"></div>
 <header><a class="brand" href="/"><span>Durlstone</span> <small>Estate</small></a>
 <button class="menu" aria-controls="nav" aria-expanded="false">Menu</button>
 <nav id="nav"><a href="/produce">Produce</a><a href="/land">How we farm</a><a href="/story">Our story</a><a href="/shop">Farm shop</a><a href="/durlstonelodge">Lodge</a></nav>
-<div class="looks" role="group" aria-label="Website look">
-<button data-look="fresh" aria-pressed="true">Fresh</button>
-<button data-look="classic" aria-pressed="false">Classic</button>
-</div></header>
+</header>
 <div class="opening"><div class="heritage classic-only">Established 1979</div>
 <h1>Grown in<br><em>Zimbabwe</em><span>.</span></h1>
 <p class="classic-only">We grow Sekoya Pop® blueberries and seedless Tango mandarins in Mashonaland East.</p>
 <div class="base"><a class="scroll" href="#produce"><b></b>Explore our fruit</a>
 <div class="orchard classic-only">
-<div class="arch"><img alt="Rows of citrus trees beside the dam at Durlstone Estate" data-src="assets/orchard.webp"><img aria-hidden="true" alt="Sunset over the blueberry rows at Durlstone" data-src="assets/dusk.webp"></div>
+<div class="arch"><img alt="Rows of citrus trees beside the dam at Durlstone Estate" src="assets/orchard.webp"><img aria-hidden="true" alt="Sunset over the blueberry rows at Durlstone" src="assets/dusk.webp"></div>
 <div class="plate"><span>01</span><i></i><span class="caption">Citrus from above</span></div>
 </div>
-<div class="slides" role="group" aria-label="Fruit photographs" hidden>
-<button aria-label="Show blueberries" aria-pressed="true"></button>
-<button aria-label="Show Tango mandarins" aria-pressed="false"></button>
+<div class="slides" role="group" aria-label="Estate landscapes" hidden>
+<button aria-label="Show citrus from above" aria-pressed="true"></button>
+<button aria-label="Show blueberry rows at dusk" aria-pressed="false"></button>
 <button class="playback" aria-label="Pause slideshow"></button>
 </div></div></div>
 </section>
@@ -139,4 +128,4 @@ try {
 </section>
 </main>
 <footer><div><a href="/">Home</a><a href="/story">Our story</a><a href="/produce">Produce</a><a href="/land">How we farm</a><a href="/shop">Farm shop</a><a href="/durlstonelodge">Lodge</a><a href="/#location">Where we are</a><a href="/#supply">Where we supply</a><a href="https://foundation.durlstone.com/" target="_blank" rel="noopener">Durlstone Foundation</a><a href="#top">Back to top</a></div><div><span>© 2026 Durlstone Estate</span><a href="/credits">Photo credits</a></div></footer>
-<script src="script.js?v=fields"></script><script src="/estate.js?v=1"></script></body></html>
+<script src="script.js?v=classic1"></script><script src="/estate.js?v=1"></script></body></html>
