@@ -75,9 +75,10 @@ page('mandarins','Tango mandarins',lead('Mandarins','Tango')+`<figure class="cit
 page('land','Our land',lead('How we farm','Our land.')+`<section class="sunlight"><div class="sun-copy"><h2>Solar power</h2><p>Our entire farm runs on solar energy.</p></div><figure><img src="assets/solar.jpg" width="640" height="400" alt="The solar array at Durlstone Estate"></figure></section>`+panel('soil','Living soil','We make liquid microbial treatments on the farm and apply them directly to the soil. Since we started, we’ve seen healthier plants and reduced our fertiliser use by about 30%.','story','Our history','green')+
 panel('pivot','Cold nights','A few degrees can make a difference in a blueberry block. We map cold spots across the farm and track temperatures through the night to decide where to use frost heaters before sunrise.','produce','Explore our crops'))
 page('credits','Photo credits',lead('Photography','Photo credits.')+`<section class="credits"><p>Durlstone Estate provided the estate landscapes, blueberry field photographs, citrus film, family portrait, solar panel photo and homepage close-up of Tango mandarins. The Sekoya Pop® and Tango photographs on the plant come from the variety catalogues of Fall Creek and Plants Express. These images illustrate the crops we grow. The remaining photographs are used under the <a href="https://www.pexels.com/license/">Pexels licence</a>.</p>`+credits.map(([url,author,title],i)=>`<a class="credit" href="${url}" target="_blank" rel="noopener"><img src="assets/${filename(names[i])}" alt=""><span>${title}<small>${author}</small></span><u>View original</u></a>`).filter((_,i)=>i!==2).join('')+'</section>')
-fs.writeFileSync('public/index.html',home)
 
-const {shop,lodge}=await import('./estate.mjs')
+
+const {shop,lodge,highlights}=await import('./estate.mjs')
+fs.writeFileSync('public/index.html',home.replace('<!-- estate highlights -->',()=>highlights))
 for(const file of ['estate.css','estate.js'])fs.copyFileSync(file,'public/'+file)
 page('shop','Farm shop',shop)
 page('durlstonelodge','Durlstone Lodge',lodge)

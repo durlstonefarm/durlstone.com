@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s);
-function toggle(open){$('#nav').classList.toggle('open',open);$('.menu').setAttribute('aria-expanded',open);$('.menu').textContent=open?'Close':'Menu'}
+function toggle(open){$('#nav').classList.toggle('open',open);$('.menu').setAttribute('aria-expanded',open);$('.menu').setAttribute('aria-label',open?'Close menu':'Open menu')}
 $('.menu').onclick=()=>toggle(!$('#nav').classList.contains('open'));
 $('#nav').onclick=()=>toggle(false);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});
@@ -33,4 +33,3 @@ if (slides) {
   document.addEventListener('visibilitychange', schedule)
   Promise.all([...orchard.querySelectorAll('img')].map(image=>image.decode())).then(() => { slides.hidden = false; schedule() }).catch(() => {})
 }
-
