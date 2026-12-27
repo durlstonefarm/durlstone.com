@@ -59,3 +59,8 @@ page('land','Our land',lead('How we farm','Our land.')+`<section class="sunlight
 panel('estate','Cold nights','A few degrees can make a difference in a blueberry block. We map cold spots across the farm and track temperatures through the night to decide where to use frost heaters before sunrise.','produce','Explore our crops'))
 page('credits','Photo credits',lead('Photography','Photo credits.')+`<section class="credits"><p>Durlstone Estate provided the family portrait, solar panel photo and homepage close-up of Tango mandarins. The Sekoya Pop® and Tango photographs on the plant come from the variety catalogues of Fall Creek and Plants Express. These images illustrate the crops we grow. The remaining photographs are used under the <a href="https://www.pexels.com/license/">Pexels licence</a>.</p>`+credits.map(([url,author,title],i)=>`<a class="credit" href="${url}" target="_blank" rel="noopener"><img src="assets/${filename(names[i])}" alt=""><span>${title}<small>${author}</small></span><u>View original</u></a>`).join('')+'</section>')
 fs.writeFileSync('public/index.html',home)
+
+const {shop,lodge}=await import('./estate.mjs')
+for(const file of ['estate.css','estate.js'])fs.copyFileSync(file,'public/'+file)
+page('shop','Farm shop',shop)
+page('durlstonelodge','Durlstone Lodge',lodge)

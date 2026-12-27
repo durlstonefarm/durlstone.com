@@ -1,0 +1,19 @@
+<svg viewBox="0 0 600 510" role="img" aria-label="Illustration of rolling fields in the Zimbabwean sunset" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#df9c68"/><stop offset=".7" stop-color="#ffdf9a"/></linearGradient>
+<pattern id="trees" width="37" height="40" patternUnits="userSpaceOnUse"><circle cx="16" cy="25" r="18" fill="#30593f"/><circle cx="10" cy="23" r="12" fill="#51703d"/></pattern>
+</defs>
+<path fill="url(#sky)" d="M0 0H600V510H0Z"/>
+<circle cx="371" cy="179" r="88" fill="#fff3c6"/>
+<path d="M100 104q12-4 19 6 2-11 15-13m12 29q9-3 15 5 5-11 15-10m-109 21q9-3 12 4 4-8 14-9" stroke="#55392c" stroke-width="2.5" fill="none"/>
+<path d="M0 215Q120 156 218 216T446 194Q510 148 600 154V510H0" fill="#c67c50"/>
+<path d="M0 200Q93 183 224 245T600 205V510H0" fill="#976345"/>
+<path d="M0 276Q110 265 252 280T600 215V510H0" fill="#737340"/>
+<path d="M0 330Q226 306 600 270V510H0" fill="#d0b458"/>
+<path d="M0 290Q330 320 600 440V510H0" fill="#738440"/>
+<path d="M0 309Q260 327 600 454M0 345Q270 359 585 510M0 397Q242 393 460 510M0 454Q126 429 320 510" stroke="#385f3d" stroke-width="17" fill="none"/>
+<path d="M600 288Q331 310 0 441V510H600" fill="#284c34"/>
+<path d="M600 301Q293 346 0 474M600 320Q300 379 63 510M600 351Q396 387 216 510M600 383Q450 429 333 510M600 428Q545 446 477 510" stroke="#90a063" stroke-width="10" fill="none"/>
+<path d="M138 313q26-66 17-105l-30-30 35 21 9-44 2 43 54-29-52 42q-9 62-5 105" fill="#1c382c"/>
+<path d="M37 182q-7-18 29-22 10-24 45-20 19-19 39-8 24-24 66-2 29-6 42 12 42-3 37 20 30 21-56 20-44-6-64 3-48 8-78-1-76 15-60-2" fill="#203f31"/>
+</svg>

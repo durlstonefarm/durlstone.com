@@ -1,0 +1,77 @@
+@media(min-width:721px) and (max-width:1050px){
+ header nav,.classic header nav{gap:1.6vw;font-size:14px;margin-inline:auto}
+ header .brand,.classic header .brand,.classic .hero:has(.tango-slide.on) .brand{font-size:22px}
+ header .looks button{padding:10px 9px}
+}
+@media(min-width:721px) and (max-width:840px){
+ header nav,.classic header nav{font-size:13px;gap:1.25vw}
+ header .looks,.classic header .looks{font-size:12px}
+}
+.trade{--dark:#101127;--light:#fffcef;--pop:#ddff54;--soft:#ebeedf;--edge:24px;padding:4vw var(--pad) 7vw}
+.classic .trade{--dark:var(--ink);--light:var(--paper);--pop:var(--ink);--soft:#ebe9dd;--edge:4px}
+.trade small{font:700 12px 'DM Sans',sans-serif;text-transform:uppercase;letter-spacing:.15em}
+.trade h1,.classic .trade h1{font-size:clamp(64px,9vw,165px);margin:16px 0 0;line-height:.97}
+.trade h2,.classic .trade h2{font-size:clamp(26px,2.65vw,58px);margin:22px 0 0}
+.trade p,.classic .trade p{font-size:clamp(16px,1.22vw,22px);margin:14px 0 0;line-height:1.55;text-wrap:pretty}
+.trade .intro,.basket,.step,.act,.trade .stay{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.intro p{max-width:39ch}
+.catalogue{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5vw;margin-top:4vw;scroll-margin-top:32px}
+.catalogue section{display:flex;flex-direction:column;align-items:flex-start}
+.jar{width:100%;background:#c4c7ed;border-radius:var(--edge);display:grid;place-items:center}
+.jar svg{display:block;width:61%;transition:transform .4s}
+.jar:hover svg{transform:translateY(-5px)}
+.catalogue section:nth-child(2) .jar{background:#ffbd7d}
+.catalogue section:last-child .jar{background:#c6dbb9}
+.classic .jar{filter:saturate(.65)}
+.trade .catalogue p{margin-bottom:22px;flex:1}
+.step{border:1px solid;border-radius:var(--edge);gap:8px}
+.step button{width:48px;height:44px;font-size:22px}
+.step output{text-align:center;min-width:26px;font-weight:700}
+.step button:disabled{opacity:.38;cursor:default}
+.trade .act{display:inline-flex;background:var(--pop);color:var(--dark);padding:15px 24px;border-radius:var(--edge);font-weight:700;line-height:1.25;justify-content:center}
+.classic .trade .act{color:var(--light)}
+.trade .act:hover{filter:brightness(.9)}
+.trade .act:disabled{opacity:.55;cursor:default}
+.trade .act:focus-visible{outline-color:#bc7520}
+.basket{margin-top:40px;padding:22px 0;border-block:1px solid #9997;font-size:20px}
+.trade form:not([hidden]),#receipt{background:var(--light);color:var(--dark);border-radius:var(--edge);padding:5vw;margin-top:4vw;scroll-margin-top:20px}
+.classic .trade form:not([hidden]),.classic #receipt{background:var(--soft)}
+.trade form:not([hidden]){display:grid;grid-template-columns:2fr 3fr;gap:8vw}
+.trade form h2,.trade #receipt h2{font-size:clamp(36px,4vw,84px)}
+.trade label:not([hidden]){display:block;margin-bottom:18px;font-size:15px;font-weight:700}
+.trade :is(input,textarea,select){font:400 16px 'DM Sans',sans-serif;background:white;border:1px solid #7e867f;border-radius:6px;color:#171c26;width:100%;min-width:0;padding:13px 12px;display:block;margin-top:7px}
+.trade .trap{display:none}
+.trade form a,#receipt a{display:block;text-decoration:underline;text-underline-offset:5px;margin-top:18px;width:fit-content}
+.trade pre{font:500 17px/1.7 'DM Sans',sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.trade .delivery{margin-top:36px}
+.trade .terms,.trade #payment{font-size:14px}
+.trade .send{width:100%;margin-top:14px}
+.trade .feedback{color:#a32519}
+.stay>div{width:46%}
+.stay svg{width:49%;border-radius:var(--edge)}
+.classic .stay svg{border-radius:50% 50% 0 0}
+.trade .stay p{max-width:38ch;margin-block:24px}
+.dates-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.trade #nights:not(:empty){margin:0 0 20px;font-weight:700}
+@media(max-width:720px){
+ .trade{padding-block:30px 56px}
+ .trade .intro,.trade .stay{display:block}
+ .trade .intro p{margin-top:20px}
+ .catalogue{display:block;margin-top:32px}
+ .catalogue section{display:grid;grid-template-columns:36% 1fr;gap:0 18px;padding-block:20px;border-top:1px solid #9997}
+ .jar{grid-row:1/4;height:100%;min-height:145px}
+ .jar svg{width:92%}
+ .trade .catalogue h2{margin:0;font-size:clamp(22px,6vw,34px)}
+ .trade .catalogue p{margin:7px 0 12px;font-size:14px}
+ .step{width:fit-content}
+ .basket{font-size:15px;margin-top:10px;gap:10px}
+ .basket .act{padding:14px;font-size:14px}
+ .trade form:not([hidden]){display:block;padding:24px 16px;margin-top:30px}
+ .trade form>div+div{margin-top:30px}
+ .stay>div,.stay svg{width:100%}
+ .stay svg{margin-top:26px}
+ .dates-grid{gap:0 8px}
+ .dates-grid input{padding:10px 5px;font-size:14px;appearance:none;min-height:44px}
+}
+@media(max-width:380px){.dates-grid{grid-template-columns:1fr}.catalogue section{gap:0 10px}}
+@media print{body:has(#receipt:not([hidden])) :is(header,footer,.trade>:not(#receipt)){display:none}#receipt :is(button,a){display:none!important}}
