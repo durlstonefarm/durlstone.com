@@ -1,4 +1,3 @@
-import fs from 'node:fs'
 const products=['Blueberry Jam','Tango Marmalade','Cordial']
 function pack(label,i){
  const bottle=i===2, ink=['#343467','#903710','#154d39'][i], colour=['#481740','#df5a08','#a63126'][i], id='p'+i
@@ -43,7 +42,7 @@ export const shop=`<div class="trade shop">
 <label hidden>Delivery address<textarea name="address" maxlength="250" rows="3" autocomplete="street-address"></textarea></label>
 <p id="payment">Pay cash on pickup at Durlstone Estate.</p></div></div>
 <div>${details}${send('Place order')}</div></form>${receipt}</div>`.replace('class="catalogue"','class="catalogue" id="products"')
-const scene=fs.readFileSync('valley.svg','utf8')
+const scene='<img class="lodge-view" src="assets/mist.webp" alt="Low sunlight across the fields and mist at Durlstone Estate">'
 export const lodge=`<div class="trade lodge">
 <section class="stay"><div><small>Mashonaland East · Zimbabwe</small><h1>Durlstone<br>Lodge</h1>
 <p>Stay on a working fruit estate, east of Harare. Between the blueberry rows and the Tango orchards, the seasons set the pace at Durlstone.</p>

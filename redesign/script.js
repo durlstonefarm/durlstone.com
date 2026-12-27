@@ -21,7 +21,7 @@ if (slides) {
   function show(index) {
     current = index
     orchard.querySelector(".plate span").textContent = index ? "02" : "01"
-    orchard.querySelector(".caption").textContent = index ? "Tango mandarins" : "Sekoya Pop® blueberries"
+    orchard.querySelector(".caption").textContent = index ? "Blueberry rows at dusk" : "Citrus from above"
     orchard.querySelectorAll("img").forEach((img,i) => img.setAttribute("aria-hidden", i !== index))
     fruit[1].classList.toggle('on', index === 1)
     fruit.forEach((image,i) => image.setAttribute('aria-hidden', i !== index))
@@ -42,6 +42,12 @@ const orchard = document.querySelector('.orchard')
 function applyLook(look) {
   root.classList.toggle('classic', look === 'classic')
   choices.forEach(b => b.setAttribute('aria-pressed', b.dataset.look === look))
+  if (orchard) {
+    const classic=look==='classic'
+    slides.setAttribute('aria-label',classic?'Estate landscapes':'Fruit photographs')
+    const labels=classic?['Show citrus from above','Show blueberry rows at dusk']:['Show blueberries','Show Tango mandarins']
+    slides.querySelectorAll('[aria-pressed]').forEach((button,i)=>button.setAttribute('aria-label',labels[i]))
+  }
   if (orchard && look === 'classic') {
     orchard.querySelectorAll('[data-src]').forEach(img => {
       img.src = img.dataset.src
