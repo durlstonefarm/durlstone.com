@@ -1,5 +1,33 @@
 ;(() => {
  const form=document.querySelector('#request')
+ const bag=document.querySelector('.bag')
+ function readCart(){
+   try{
+     const saved=JSON.parse(localStorage.getItem('estate-basket'))
+     if(Array.isArray(saved)&&saved.length===3&&saved.every(n=>Number.isInteger(n)&&n>=0&&n<=99))return saved
+   }catch{}
+   return [0,0,0]
+ }
+ function badge(cart){
+   const count=cart.reduce((a,b)=>a+b,0)
+   bag.querySelector('span').textContent=count
+   bag.querySelector('span').hidden=!count
+   bag.setAttribute('aria-label','View basket, '+count+(count===1?' item':' items'))
+ }
+ badge(readCart())
+ window.addEventListener('pageshow',e=>{if(e.persisted)badge(readCart())})
+ window.addEventListener('storage',()=>badge(readCart()))
+ document.querySelectorAll('[data-add]').forEach(button=>button.onclick=()=>{
+   const cart=readCart(), i=Number(button.dataset.add), note=document.querySelector('.basket-note')
+   if(cart[i]>=99){note.textContent='You have reached the limit of 99 for this item.';return}
+   cart[i]++
+   try{localStorage.setItem('estate-basket',JSON.stringify(cart))}
+   catch{location.href='/shop#products';return}
+   badge(cart)
+   note.textContent=button.previousElementSibling.textContent+' added. '
+   const link=document.createElement('a')
+   link.href=bag.href;link.textContent='View basket →';note.append(link)
+ })
  if(!form)return
  const kind=form.dataset.kind, shop=kind==='shop', fields=form.elements
  const el=s=>document.querySelector(s)
@@ -10,11 +38,9 @@
  }
  if(shop){
    const steps=[...document.querySelectorAll('.step')]
-   try{
-     const saved=JSON.parse(localStorage.getItem('estate-basket'))
-     if(Array.isArray(saved)&&saved.length===3&&saved.every(n=>Number.isInteger(n)&&n>=0&&n<=99))quantities=saved
-   }catch{}
+   quantities=readCart()
    function update(){
+     badge(quantities)
      const total=quantities.reduce((a,b)=>a+b,0)
      el('.basket span').textContent=total?total+' item'+(total===1?'':'s')+' in your basket':'Your basket is empty'
      el('#checkout').disabled=!total
@@ -34,6 +60,16 @@
      update()
    }))
    update()
+   function openBasket(){
+     if(location.hash!=='#basket')return
+     if(!el('#receipt').hidden){location.replace('/shop');return}
+     if(quantities.some(Boolean))showForm()
+     else el('#products').scrollIntoView()
+   }
+   window.addEventListener('hashchange',openBasket)
+   window.addEventListener('pageshow',e=>{if(e.persisted){quantities=readCart();update()}openBasket()})
+   window.addEventListener('storage',e=>{if(e.key==='estate-basket'&&!sending){quantities=readCart();update()}})
+   bag.onclick=e=>{if(location.hash==='#basket'){e.preventDefault();openBasket()}}
    el('#checkout').onclick=showForm
    fields.method.onchange=()=>{
      const deliver=fields.method.value==='delivery'
@@ -75,6 +111,7 @@
      receipt.querySelector('pre').textContent='Reference: '+result.reference+'\n'+result.summary
      if(shop){
        try{localStorage.removeItem('estate-basket')}catch{}
+       badge([0,0,0])
        el('.basket').style.display='none'
        document.querySelectorAll('.step').forEach(s=>s.style.display='none')
      }

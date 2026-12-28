@@ -36,7 +36,7 @@ const receipt=`<div id="receipt" tabindex="-1" hidden><small>Durlstone Estate</s
 export const shop=`<div class="trade shop">
 <div class="intro"><div><small>Durlstone Estate</small><h1>Farm shop</h1></div><p>Choose your favourites for farm pickup or delivery. We’ll confirm the price and availability before you commit. Pay in cash when you receive your order.</p></div>
 <div class="catalogue">${products.map((name,i)=>`<section><div class="jar">${pack(name,i)}</div><h2>${name}</h2><p>${['Spoon over yoghurt or spread on warm toast.','A citrus preserve made with our Tango mandarins.','Mix with cold or sparkling water and serve over ice.'][i]}</p><div class="step" data-item="${i}"><button type="button" aria-label="Remove one ${name}">−</button><output>0</output><button type="button" aria-label="Add one ${name}">+</button></div></section>`).join('')}</div>
-<div class="basket"><span aria-live="polite">Your basket is empty</span><button class="act" disabled id="checkout">Review order →</button></div>
+<div class="basket" id="basket"><span aria-live="polite">Your basket is empty</span><button class="act" disabled id="checkout">Review order →</button></div>
 <form id="request" data-kind="shop" hidden><div><small>Checkout</small><h2>Your order</h2><pre id="summary"></pre><a href="#products">Edit quantities ↑</a>
 <div class="delivery"><label>Receive your order<select name="method"><option value="pickup">Farm pickup</option><option value="delivery">Delivery</option></select></label>
 <label hidden>Delivery address<textarea name="address" maxlength="250" rows="3" autocomplete="street-address"></textarea></label>
@@ -54,3 +54,9 @@ export const lodge=`<div class="trade lodge">
 <label>Check-in<input type="date" name="arrival" required></label><label>Check-out<input type="date" name="departure" required></label>
 <label>Rooms<input type="number" min="1" max="99" value="1" name="rooms" required></label><label>Guests<input type="number" min="1" max="99" value="2" name="guests" required></label></div>
 <p id="nights" aria-live="polite"></p>${details}${send('Request booking')}</div></form>${receipt}</div>`
+
+export const highlights=`<section class="pantry" aria-labelledby="shop-title">
+<div class="feature-heading"><h2 id="shop-title">Farm shop</h2><a href="/shop">Visit the shop →</a></div>
+<div class="shelf">${products.map((name,i)=>`<div><a href="/shop#products" class="jar" aria-label="View ${name} in the farm shop">${pack(name,i)}</a><div class="shelf-line"><h3>${name}</h3><button data-add="${i}" aria-label="Add ${name} to basket">+ Add</button></div></div>`).join('')}</div>
+<div class="basket-note" role="status"></div></section>
+<section class="escape" aria-labelledby="lodge-title">${scene}<div><div class="label">Stay on the estate</div><h2 id="lodge-title">Durlstone Lodge</h2><p>Wake up to the morning mist over the fields of Mashonaland East.</p><a href="/durlstonelodge">Explore the lodge →</a><a href="/durlstonelodge#request">Request a room →</a></div></section>`
